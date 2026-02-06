@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RockyPet</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #000;
+            min-height: 100vh;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 0%, #000 100%),
+                        repeating-linear-gradient(0deg, rgba(0, 255, 0, 0.03) 0px, transparent 1px, transparent 2px, rgba(0, 255, 0, 0.03) 3px);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* ====== HEADER STYLES ====== */
+        .header {
+            border: 2px solid #00ff87;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(0,255,135,0.08), rgba(10,10,10,0.9));
+            padding: 20px;
+            box-shadow: 0 0 15px rgba(0,255,135,0.3);
+            text-align: center;
+            max-width: 1100px;
+            width: 100%;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            gap: 10px;
+        }
+
+        .header-links {
+            display: flex;
+            gap: 10px;
+        }
+
+        .top-link {
+            border: 1px solid #00ff87;
+            color: #00ff87;
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .top-link:hover {
+            background: #00ff87;
+            color: #000;
+        }
+
+        .ca-box {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .ca-box .ca-text {
+            color: #f0e68c;
+            font-weight: bold;
+        }
+
+        .ca-address {
+            background: rgba(0,0,0,0.6);
+            color: #fff;
+            font-family: 'JetBrains Mono', monospace;
+            padding: 4px 8px;
+            border-radius: 5px;
+        }
+
+        .ca-copy {
+            border: 1px solid #00ff87;
+            color: #00ff87;
+            background: transparent;
+            border-radius: 5px;
+            padding: 4px 10px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: 0.3s;
+        }
+
+        .ca-copy:hover {
+            background: #00ff87;
+            color: #000;
+        }
+
+        .header-main {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .banner img {
+            width: 220px;
+            border-radius: 10px;
+            border: 2px solid #00ff87;
+            box-shadow: 0 0 20px rgba(0,255,135,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .logo-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .logo {
+            width: 120px;
+            height: auto;
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+
+        .site-title {
+            font-size: 26px;
+            color: #f0e68c;
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: 1px;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            transition: 0.3s ease;
+        }
+
+        .nav-item {
+            border: 1px solid #00ff87;
+            color: #00ff87;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-item:hover {
+            background: #00ff87;
+            color: #000;
+        }
+
+        .menu-btn {
+            display: none;
+            border: 1px solid #00ff87;
+            color: #00ff87;
+            background: transparent;
+            border-radius: 6px;
+            padding: 6px 12px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .menu-btn:hover {
+            background: #00ff87;
+            color: #000;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+            margin: 10px auto;
+        }
+
+        .success-box {
+            background: rgba(0, 20, 0, 0.95);
+            border: 2px solid #00ff00;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.3),
+                        inset 0 0 20px rgba(0, 255, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            color: #00ff00;
+            font-size: clamp(1.2em, 5vw, 1.8em);
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #00ff00;
+        }
+
+        .header h2 {
+            color: #00ff00;
+            font-size: clamp(1em, 4vw, 1.3em);
+        }
+
+        .profile-section {
+            background: rgba(0, 50, 0, 0.5);
+            padding: 15px;
+            border: 1px solid #00ff00;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #00ff00;
+            margin-bottom: 10px;
+            font-size: clamp(0.9em, 3vw, 1em);
+        }
+
+        .profile-link {
+            font-size: clamp(1em, 4vw, 1.3em);
+            color: #00ff00;
+            font-weight: bold;
+            text-shadow: 0 0 5px #00ff00;
+            word-break: break-all;
+        }
+
+        .catch-section {
+            text-align: center;
+            padding: 15px;
+            background: rgba(100, 70, 0, 0.3);
+            border: 1px solid #ffa500;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .title {
+            font-size: clamp(1em, 3.5vw, 1.2em);
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #ffa500;
+        }
+
+        .instruction {
+            margin: 10px 0;
+            color: #00ff00;
+            font-size: clamp(0.9em, 3vw, 1em);
+        }
+
+        .catch-button {
+            display: inline-block;
+            background: rgba(0, 100, 0, 0.8);
+            color: #00ff00;
+            padding: 12px 30px;
+            border: 2px solid #00ff00;
+            border-radius: 5px;
+            font-size: clamp(1em, 4vw, 1.3em);
+            font-weight: bold;
+            margin: 15px 0;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+            transition: all 0.3s;
+        }
+
+        .catch-button:hover,
+        .catch-button:active {
+            background: rgba(0, 150, 0, 0.9);
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.8);
+        }
+
+        .limit {
+            color: #888;
+            font-size: clamp(0.8em, 2.5vw, 0.9em);
+        }
+
+        .footer {
+            text-align: center;
+            color: #00ff00;
+            margin-bottom: 20px;
+            font-size: clamp(0.85em, 3vw, 1em);
+        }
+
+        .footer .ca-text {
+            margin-top: 10px;
+            font-size: clamp(0.8em, 2.5vw, 0.9em);
+            color: #888;
+        }
+
+        .footer .ca-text span {
+            color: #00ff00;
+        }
+
+        .activity-section {
+            background: rgba(0, 30, 50, 0.5);
+            border: 1px solid #00ffff;
+            border-radius: 5px;
+            padding: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .activity-section::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .activity-section::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .activity-section::-webkit-scrollbar-thumb {
+            background: #00ff00;
+            border-radius: 3px;
+        }
+
+        .activity-header {
+            font-size: clamp(0.95em, 3.5vw, 1.1em);
+            font-weight: bold;
+            color: #00ffff;
+            margin-bottom: 15px;
+            text-align: center;
+            text-shadow: 0 0 5px #00ffff;
+            position: sticky;
+            top: 0;
+            background: rgba(0, 30, 50, 0.95);
+            padding: 10px 0;
+            z-index: 10;
+        }
+
+        .log-entry {
+            background: rgba(0, 0, 0, 0.4);
+            border-left: 3px solid #00ff00;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            border-radius: 3px;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .log-entry:active {
+            background: rgba(0, 50, 0, 0.6);
+            border-left-color: #00ffff;
+        }
+
+        .log-status {
+            color: #00ff00;
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: clamp(0.8em, 2.8vw, 0.95em);
+            word-break: break-word;
+        }
+
+        .log-id {
+            color: #888;
+            font-size: clamp(0.75em, 2.5vw, 0.85em);
+        }
+
+        .log-url {
+            color: #00ffff;
+            font-weight: bold;
+            word-break: break-all;
+        }
+
+        @media (min-width: 1024px) {
+            .banner img {
+                margin-left: -600px;
+            }
+        }
+
+        @media (max-width: 1023px) {
+            .banner img {
+                margin: 0 auto;
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .menu-btn {
+                display: inline-block;
+            }
+
+            .nav {
+                display: none;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .nav.active {
+                display: flex;
+            }
+
+            .banner img {
+                width: 180px;
+            }
+
+            .logo {
+                width: 90px;
+            }
+
+            .site-title {
+                font-size: 20px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            body {
+                padding: 20px;
+            }
+            
+            .success-box {
+                padding: 40px;
+            }
+            
+            .container {
+                margin: 20px auto;
+            }
+            
+            .profile-section,
+            .catch-section,
+            .activity-section {
+                padding: 20px;
+            }
+            
+            .log-entry:hover {
+                background: rgba(0, 50, 0, 0.6);
+                border-left-color: #00ffff;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- CSS Header -->
+    <header class="header">
+        <!-- ====== TOP BAR ====== -->
+        <div class="header-top">
+            <div class="header-links">
+                <a href="https://twitter.com" target="_blank" class="top-link">Twitter</a>
+                <a href="https://pump.fun" target="_blank" class="top-link">PumpFun</a>
+                <a href="https://dexscreener.com" target="_blank" class="top-link">DexScreener</a>
+            </div>
+            <div class="ca-box">
+                <span class="ca-text">[ CA :</span>
+                <span class="ca-address">Your_Contract_Address_Here</span>
+                <button class="ca-copy" onclick="copyCA()">copy</button>
+                <span class="ca-text">]</span>
+            </div>
+        </div>
+
+        <!-- ====== MAIN HEADER ====== -->
+        <div class="header-main">
+            <div class="banner">
+                <img src="/banner.gif" alt="RockyPet Banner">
+            </div>
+            <div class="logo-section">
+                <img src="/logo.gif" alt="RockyPet Logo" class="logo">
+                <h1 class="site-title">ROCKYPET</h1>
+            </div>
+        </div>
+
+        <!-- ====== NAVIGATION ====== -->
+        <button class="menu-btn" id="menuBtn">☰ MENU</button>
+        <nav class="nav" id="nav">
+            <a href="/home" class="nav-item">[ Home ]</a>
+            <a href="/About/" class="nav-item">[ About ]</a>
+            <a href="/comlist/" class="nav-item">[ Command ]</a>
+            <a href="/trainer/" class="nav-item">[ Trainer ]</a>
+            <a href="/pets" class="nav-item">[ Pet List ]</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="success-box">
+            <div class="header">
+                <h1>🎉 CONGRATULATIONS! 🎉</h1>
+                <h2>You're Now a RockyPet Trainer</h2>
+            </div>
+
+            <div class="profile-section">
+                <p class="label">🔗 Your Exclusive Profile:</p>
+                <p class="profile-link">RockyPet.fun/p/elonmusk/</p>
+            </div>
+
+            <div class="catch-section">
+                <p class="title">🪨 Time to catch your first RockyPet!</p>
+                <p class="instruction">Reply to @RockyPetFun with:</p>
+                <div class="catch-button">/Catch</div>
+            </div>
+
+            <div class="footer">
+                <p>🌐 RockyPet.fun | X @RockyPetFun</p>
+                <p class="ca-text">CA: <span>TBA</span></p>
+            </div>
+        </div>
+
+        <div class="activity-section">
+            <div class="activity-header">📊 New Trainer Activity Logs</div>
+
+            <div class="log-entry">
+                <div class="log-status">ID: #001 - Successfully created <span class="log-url">RockyPet.fun/p/elonmusk</span></div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function copyCA() {
+            const caText = document.querySelector('.ca-address').textContent;
+            navigator.clipboard.writeText(caText).then(() => {
+                alert('Contract Address copied!');
+            });
+        }
+
+        document.getElementById('menuBtn').addEventListener('click', () => {
+            document.getElementById('nav').classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

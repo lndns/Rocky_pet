@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>rockypet</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ========== RESET & BASE ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background: #0a0a0a;
+      font-family: 'JetBrains Mono', monospace;
+      color: #00ff87;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, white, transparent),
+        radial-gradient(2px 2px at 60px 70px, white, transparent),
+        radial-gradient(1px 1px at 50px 50px, white, transparent),
+        radial-gradient(1px 1px at 130px 80px, white, transparent),
+        radial-gradient(2px 2px at 90px 10px, white, transparent);
+      background-size: 200px 200px;
+      animation: stars 3s linear infinite;
+      opacity: 0.4;
+      z-index: 0;
+    }
+
+    @keyframes stars {
+      from { transform: translateY(0); }
+      to { transform: translateY(-200px); }
+    }
+
+    .terminal-container {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    /* ========== ROADMAP SECTION ========== */
+    .roadmap-section {
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    .section-title {
+      color: #f0e68c;
+      font-size: 32px;
+      font-weight: bold;
+      margin-bottom: 40px;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-shadow: 0 0 10px rgba(240, 230, 140, 0.5);
+    }
+
+    /* ========== TIMELINE ========== */
+    .timeline {
+      position: relative;
+      padding: 20px 0;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(180deg, #00ff87 0%, #f0e68c 100%);
+      box-shadow: 0 0 10px rgba(0, 255, 135, 0.5);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 60px;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 0.8s ease forwards;
+    }
+
+    .timeline-item:nth-child(1) { animation-delay: 0.2s; }
+    .timeline-item:nth-child(2) { animation-delay: 0.4s; }
+    .timeline-item:nth-child(3) { animation-delay: 0.6s; }
+    .timeline-item:nth-child(4) { animation-delay: 0.8s; }
+    .timeline-item:nth-child(5) { animation-delay: 1s; }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .timeline-item.left .timeline-content {
+      margin-right: 52%;
+      text-align: right;
+    }
+
+    .timeline-item.right .timeline-content {
+      margin-left: 52%;
+      text-align: left;
+    }
+
+    .timeline-marker {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #0a0a0a;
+      border: 4px solid #00ff87;
+      box-shadow: 0 0 20px rgba(0, 255, 135, 0.8);
+      z-index: 10;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        box-shadow: 0 0 20px rgba(0, 255, 135, 0.8);
+      }
+      50% {
+        box-shadow: 0 0 30px rgba(0, 255, 135, 1);
+      }
+    }
+
+    .timeline-content {
+      background: rgba(0, 0, 0, 0.7);
+      border: 2px solid #00ff87;
+      border-radius: 10px;
+      padding: 25px;
+      box-shadow: 0 5px 25px rgba(0, 255, 135, 0.2);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .timeline-content:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 40px rgba(0, 255, 135, 0.4);
+      border-color: #f0e68c;
+    }
+
+    .phase-badge {
+      display: inline-block;
+      background: #00ff87;
+      color: #0a0a0a;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .phase-title {
+      color: #f0e68c;
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+    }
+
+    .phase-features {
+      list-style: none;
+      margin-top: 15px;
+    }
+
+    .phase-features li {
+      color: #00ff87;
+      margin-bottom: 8px;
+      padding-left: 20px;
+      position: relative;
+      font-size: 14px;
+    }
+
+    .phase-features li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: #f0e68c;
+    }
+
+    .status {
+      margin-top: 15px;
+      padding: 8px 12px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .status.completed {
+      background: rgba(0, 255, 135, 0.2);
+      border: 1px solid #00ff87;
+      color: #00ff87;
+    }
+
+    .status.in-progress {
+      background: rgba(240, 230, 140, 0.2);
+      border: 1px solid #f0e68c;
+      color: #f0e68c;
+    }
+
+    .status.upcoming {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    /* ========== MOBILE RESPONSIVE ========== */
+    @media (max-width: 768px) {
+      .timeline::before {
+        left: 30px;
+      }
+
+      .timeline-marker {
+        left: 30px;
+      }
+
+      .timeline-item.left .timeline-content,
+      .timeline-item.right .timeline-content {
+        margin-left: 70px;
+        margin-right: 0;
+        text-align: left;
+      }
+
+      .section-title {
+        font-size: 24px;
+      }
+    }
+
+    /* ========== FOOTER ========== */
+    .footer {
+      margin-top: 60px;
+      text-align: center;
+      color: #00ff88;
+      border-top: 2px solid #00ff87;
+      padding-top: 30px;
+      font-size: 13px;
+      opacity: 0.8;
+    }
+
+  </style>
+</head>
+
+<body>
+  <div class="terminal-container">
+       <!-- CSS Header -->
+
+      <header class="header">
+  <!-- ====== TOP BAR ====== -->
+  <div class="header-top">
+    <div class="header-links">
+      <a href="https://twitter.com" target="_blank" class="top-link">Twitter</a>
+      <a href="https://pump.fun" target="_blank" class="top-link">PumpFun</a>
+      <a href="https://dexscreener.com" target="_blank" class="top-link">DexScreener</a>
+    </div>
+    <div class="ca-box">
+      <span class="ca-text">[ CA :</span>
+      <span class="ca-address">Your_Contract_Address_Here</span>
+      <button class="ca-copy" onclick="copyCA()">copy</button>
+      <span class="ca-text">]</span>
+    </div>
+  </div>
+
+  <!-- ====== MAIN HEADER ====== -->
+  <div class="header-main">
+    <div class="banner">
+      <img src="/banner.gif" alt="RockyPet Banner">
+    </div>
+    <div class="logo-section">
+      <img src="/logo.gif" alt="RockyPet Logo" class="logo">
+      <h1 class="site-title">ROCKYPET</h1>
+    </div>
+  </div>
+
+  <!-- ====== NAVIGATION ====== -->
+  <button class="menu-btn" id="menuBtn">☰ MENU</button>
+  <nav class="nav" id="nav">
+    <a href="/home" class="nav-item">[ Home ]</a>
+    <a href="/roadmap/" class="nav-item">[ roadmap ]</a> 
+    <a href="/comlist/" class="nav-item">[ Command ]</a>
+    <a href="/trainer/" class="nav-item">[ Trainer ]</a>
+    <a href="/pets" class="nav-item">[ Pet List ]</a>
+  </nav>
+</header>
+
+<style>
+/* ====== BASE ====== */
+.header {
+  border: 2px solid #00ff87;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(0,255,135,0.08), rgba(10,10,10,0.9));
+  padding: 20px;
+  box-shadow: 0 0 15px rgba(0,255,135,0.3);
+  text-align: center;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ====== TOP BAR ====== */
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  gap: 10px;
+}
+
+.header-links {
+  display: flex;
+  gap: 10px;
+}
+
+.top-link {
+  border: 1px solid #00ff87;
+  color: #00ff87;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.top-link:hover {
+  background: #00ff87;
+  color: #000;
+}
+
+/* Contract Address Box */
+.ca-box {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.ca-text {
+  color: #f0e68c;
+  font-weight: bold;
+}
+
+.ca-address {
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  font-family: 'JetBrains Mono', monospace;
+  padding: 4px 8px;
+  border-radius: 5px;
+}
+
+.ca-copy {
+  border: 1px solid #00ff87;
+  color: #00ff87;
+  background: transparent;
+  border-radius: 5px;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: 0.3s;
+}
+
+.ca-copy:hover {
+  background: #00ff87;
+  color: #000;
+}
+
+/* ====== MAIN HEADER ====== */
+.header-main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.banner img {
+  width: 220px;
+  border-radius: 10px;
+  border: 2px solid #00ff87;
+  box-shadow: 0 0 20px rgba(0,255,135,0.3);
+  transition: all 0.3s ease;
+}
+
+/* Offset kiri khusus untuk layar besar biar sejajar lebih estetis */
+@media (min-width: 1024px) {
+  .banner img {
+    margin-left: -600px; /* kamu bisa ubah ke -650px kalau memang ingin jauh kiri */
+  }
+}
+
+/* Di layar kecil otomatis center tanpa margin negatif */
+@media (max-width: 1023px) {
+  .banner img {
+    margin: 0 auto;
+    display: block;
+  }
+}
+
+
+.logo-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo {
+  width: 120px;
+  height: auto;
+  border-radius: 50%;
+  margin-bottom: 10px;
+}
+
+.site-title {
+  font-size: 26px;
+  color: #f0e68c;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 1px;
+}
+
+/* ====== NAVIGATION ====== */
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  transition: 0.3s ease;
+}
+
+.nav-item {
+  border: 1px solid #00ff87;
+  color: #00ff87;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 5px;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.nav-item:hover {
+  background: #00ff87;
+  color: #000;
+}
+
+/* ====== MENU BUTTON (MOBILE) ====== */
+.menu-btn {
+  display: none;
+  border: 1px solid #00ff87;
+  color: #00ff87;
+  background: transparent;
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.menu-btn:hover {
+  background: #00ff87;
+  color: #000;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 768px) {
+  .header-top {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .menu-btn {
+    display: inline-block;
+  }
+
+  .nav {
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .nav.active {
+    display: flex;
+  }
+
+  .banner img {
+    width: 180px;
+  }
+
+  .logo {
+    width: 90px;
+  }
+
+  .site-title {
+    font-size: 20px;
+  }
+}
+</style>
+
+<script>
+function copyCA() {
+  const caText = document.querySelector('.ca-address').textContent;
+  navigator.clipboard.writeText(caText).then(() => {
+    alert('Contract Address copied!');
+  });
+}
+
+document.getElementById('menuBtn').addEventListener('click', () => {
+  document.getElementById('nav').classList.toggle('active');
+});
+</script>
+
+
+
+    <!-- CSS Header -->
+
+    <!-- Roadmap Section -->
+    <section class="roadmap-section">
+      <h2 class="section-title">🚀 PROJECT ROADMAP</h2>
+
+      <div class="timeline">
+        <!-- Phase 1 -->
+        <div class="timeline-item left">
+          <div class="timeline-marker"></div>
+          <div class="timeline-content">
+            <span class="phase-badge">Q1 2024</span>
+            <h3 class="phase-title">Phase 1: Foundation</h3>
+            <ul class="phase-features">
+              <li>Core gameplay mechanics</li>
+              <li>Basic pet system with 10+ species</li>
+              <li>User interface design</li>
+              <li>Account registration & login</li>
+            </ul>
+            <div class="status completed">✓ COMPLETED</div>
+          </div>
+        </div>
+
+        <!-- Phase 2 -->
+        <div class="timeline-item right">
+          <div class="timeline-marker"></div>
+          <div class="timeline-content">
+            <span class="phase-badge">Q2 2024</span>
+            <h3 class="phase-title">Phase 2: Evolution</h3>
+            <ul class="phase-features">
+              <li>Pet breeding system</li>
+              <li>Genetic traits & inheritance</li>
+              <li>Rare pet variants</li>
+              <li>Trading marketplace</li>
+            </ul>
+            <div class="status in-progress">⚡ IN PROGRESS</div>
+          </div>
+        </div>
+
+        <!-- Phase 3 -->
+        <div class="timeline-item left">
+          <div class="timeline-marker"></div>
+          <div class="timeline-content">
+            <span class="phase-badge">Q3 2024</span>
+            <h3 class="phase-title">Phase 3: Combat Arena</h3>
+            <ul class="phase-features">
+              <li>PvP combat system</li>
+              <li>Ranking & matchmaking</li>
+              <li>Battle rewards & trophies</li>
+              <li>Team formation strategies</li>
+            </ul>
+            <div class="status upcoming">◷ UPCOMING</div>
+          </div>
+        </div>
+
+        <!-- Phase 4 -->
+        <div class="timeline-item right">
+          <div class="timeline-marker"></div>
+          <div class="timeline-content">
+            <span class="phase-badge">Q4 2024</span>
+            <h3 class="phase-title">Phase 4: Championship</h3>
+            <ul class="phase-features">
+              <li>World tournament system</li>
+              <li>Global leaderboards</li>
+              <li>Championship prizes</li>
+              <li>Spectator mode</li>
+            </ul>
+            <div class="status upcoming">◷ UPCOMING</div>
+          </div>
+        </div>
+
+        <!-- Phase 5 -->
+        <div class="timeline-item left">
+          <div class="timeline-marker"></div>
+          <div class="timeline-content">
+            <span class="phase-badge">2025+</span>
+            <h3 class="phase-title">Phase 5: Expansion</h3>
+            <ul class="phase-features">
+              <li>Mobile app (iOS & Android)</li>
+              <li>NFT integration & ownership</li>
+              <li>Guild & community features</li>
+              <li>Advanced AI battles</li>
+              <li>Cross-platform play</li>
+            </ul>
+            <div class="status upcoming">◷ UPCOMING</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      &copy; rockypet - Building the Future of Pet Gaming
+    </footer>
+  </div>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navMenu = document.getElementById("navMenu");
+
+    menuToggle.addEventListener("click", () => {
+      navMenu.classList.toggle("active");
+    });
+
+    // Intersection Observer untuk animasi saat scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.timeline-item').forEach(item => {
+      observer.observe(item);
+    });
+  </script>
+
+</body>
+</html>

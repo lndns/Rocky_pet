@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="$KERMIT - The original meme frog is back! Join the community-driven revolution on Solana blockchain. Fair launch, no presale, 100% community owned.">
+    <meta name="keywords" content="KERMIT, meme coin, crypto, cryptocurrency, Solana, SOL, meme token, frog meme, blockchain">
+    <meta name="author" content="$KERMIT Team">
+    <meta name="theme-color" content="#00CC66">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kermitcoin.com/">
+    <meta property="og:title" content="$KERMIT - Kermit The Frog | The Original Meme Frog">
+    <meta property="og:description" content="The original meme frog is here to reclaim the throne. Join the revolution on Solana!">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1559253664-ca249d4608c6?w=1200">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://kermitcoin.com/">
+    <meta property="twitter:title" content="$KERMIT - Kermit The Frog | The Original Meme Frog">
+    <meta property="twitter:description" content="The original meme frog is here to reclaim the throne. Join the revolution on Solana!">
+    <meta property="twitter:image" content="https://images.unsplash.com/photo-1559253664-ca249d4608c6?w=1200">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐸</text></svg>">
+    
+    <title>$KERMIT - Kermit The Frog | The Original Meme Frog</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #00CC66;
+            --dark-green: #00AA55;
+            --primary-red: #FF4433;
+            --dark-red: #CC3322;
+            --dark-bg: #0A0F0C;
+            --light-bg: #d4e5c7;
+            --text-dark: #1a1a1a;
+            --text-light: #f5f5f5;
+            --accent-yellow: #FFDD33;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--primary-green);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.2s;
+            mix-blend-mode: difference;
+        }
+
+        .cursor-follower {
+            width: 8px;
+            height: 8px;
+            background-color: var(--primary-green);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: all 0.3s ease-out;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: rgba(10, 15, 12, 0.95);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--primary-green);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 15px 50px;
+            box-shadow: 0 10px 30px rgba(0, 204, 102, 0.2);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--primary-green);
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--text-light);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, var(--primary-green), var(--accent-yellow));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            position: relative;
+            padding: 5px 0;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-green);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-green);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-green {
+            background-color: var(--primary-green);
+            color: white;
+        }
+
+        .btn-white {
+            background-color: white;
+            color: var(--text-dark);
+        }
+
+        .btn-red {
+            background-color: var(--primary-red);
+            color: white;
+        }
+
+        .btn-glow {
+            box-shadow: 0 0 15px rgba(0, 204, 102, 0.5);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(180deg, rgba(0, 10, 6, 0.9) 0%, rgba(0, 30, 15, 0.8) 100%), 
+                        url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2067&q=80');
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 20px 50px;
+            text-align: center;
+        }
+
+        .hero-badge {
+            background: linear-gradient(45deg, var(--primary-red), var(--accent-yellow));
+            color: white;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            position: relative;
+            animation: badgeFloat 3s ease-in-out infinite;
+            box-shadow: 0 5px 15px rgba(255, 68, 51, 0.4);
+            z-index: 2;
+        }
+
+        @keyframes badgeFloat {
+            0%, 100% { transform: translateY(0) rotate(5deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+        }
+
+        .hero-title-small {
+            color: var(--primary-green);
+            font-size: 24px;
+            margin-bottom: 20px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(0, 204, 102, 0.5);
+        }
+
+        .hero-title {
+            font-size: 120px;
+            font-weight: 900;
+            color: var(--text-light);
+            text-align: center;
+            line-height: 1;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            position: relative;
+            text-shadow: 3px 3px 0 var(--primary-green), 
+                        6px 6px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-title::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-green), var(--accent-yellow), var(--primary-red));
+            border-radius: 5px;
+        }
+
+        .hero-subtitle {
+            color: white;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s forwards 0.5s;
+        }
+
+        .hero-subtitle:nth-of-type(2) {
+            animation-delay: 0.8s;
+            color: var(--accent-yellow);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-image {
+            position: relative;
+            margin: 60px 0;
+            perspective: 1000px;
+        }
+
+        .hero-image-container {
+            width: 600px;
+            height: 400px;
+            margin: 0 auto;
+            background: linear-gradient(45deg, rgba(0, 204, 102, 0.2), rgba(255, 221, 51, 0.2));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            animation: float3d 6s ease-in-out infinite;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5),
+                        inset 0 0 30px rgba(0, 204, 102, 0.3);
+        }
+
+        @keyframes float3d {
+            0%, 100% { transform: rotateX(5deg) rotateY(0deg) translateY(0); }
+            25% { transform: rotateX(0deg) rotateY(5deg) translateY(-10px); }
+            50% { transform: rotateX(-5deg) rotateY(0deg) translateY(0); }
+            75% { transform: rotateX(0deg) rotateY(-5deg) translateY(-10px); }
+        }
+
+        .hero-image-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 204, 102, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-image-text {
+            position: relative;
+            z-index: 2;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 0 10px rgba(0, 204, 102, 0.8);
+        }
+
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--primary-green), transparent);
+            opacity: 0.3;
+            animation: floatAround 15s infinite linear;
+        }
+
+        @keyframes floatAround {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(100px, 100px) rotate(90deg); }
+            50% { transform: translate(50px, 200px) rotate(180deg); }
+            75% { transform: translate(-50px, 100px) rotate(270deg); }
+            100% { transform: translate(0, 0) rotate(360deg); }
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 60px;
+        }
+
+        .btn-large {
+            padding: 20px 60px;
+            font-size: 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* About Section */
+        .about-section {
+            background-color: var(--dark-bg);
+            padding: 150px 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .about-content {
+            padding-right: 40px;
+        }
+
+        .section-title {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-green), transparent);
+        }
+
+        .about-text {
+            font-size: 18px;
+            color: #aaa;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .about-text strong {
+            color: var(--primary-green);
+            font-weight: 700;
+        }
+
+        .contract-address {
+            margin-top: 40px;
+            display: flex;
+            gap: 10px;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 8px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            align-items: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 204, 102, 0.3);
+            transition: all 0.3s;
+        }
+
+        .contract-address:hover {
+            border-color: var(--primary-green);
+            box-shadow: 0 4px 20px rgba(0, 204, 102, 0.4);
+        }
+
+        .contract-address input {
+            flex: 1;
+            border: none;
+            padding: 15px 25px;
+            font-size: 14px;
+            font-family: 'Courier New', monospace;
+            background-color: transparent;
+            outline: none;
+            color: white;
+        }
+
+        .btn-copy {
+            background: linear-gradient(45deg, var(--primary-green), var(--dark-green));
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-copy:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 204, 102, 0.4);
+        }
+
+        .btn-copy.copied {
+            background: linear-gradient(45deg, var(--primary-red), var(--dark-red));
+        }
+
+        .about-image {
+            position: relative;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .kermit-placeholder {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(45deg, rgba(0, 204, 102, 0.1), rgba(255, 221, 51, 0.1));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaa;
+            font-size: 18px;
+            position: relative;
+            overflow: hidden;
+            transform: rotateY(-10deg);
+            transition: transform 0.5s;
+            box-shadow: 20px 20px 40px rgba(0, 0, 0, 0.5),
+                        inset 0 0 30px rgba(0, 204, 102, 0.2);
+        }
+
+        .kermit-placeholder:hover {
+            transform: rotateY(0deg);
+        }
+
+        .kermit-placeholder::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(
+                transparent,
+                rgba(0, 204, 102, 0.1),
+                transparent 30%
+            );
+            animation: rotate 10s linear infinite;
+        }
+
+        /* How to Buy Section */
+        .how-to-buy-section {
+            background-color: var(--dark-bg);
+            padding: 150px 50px;
+            position: relative;
+            border-top: 2px solid rgba(0, 204, 102, 0.2);
+        }
+
+        .how-to-buy-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+            position: relative;
+        }
+
+        .how-to-buy-content {
+            padding-right: 40px;
+        }
+
+        .how-to-buy-steps {
+            font-size: 18px;
+            color: #aaa;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            padding-left: 20px;
+        }
+
+        .how-to-buy-steps li {
+            margin-bottom: 25px;
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .how-to-buy-steps li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 5px;
+            width: 25px;
+            height: 25px;
+            background-color: var(--primary-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .how-to-buy-steps li:nth-child(1)::before { content: '1'; }
+        .how-to-buy-steps li:nth-child(2)::before { content: '2'; }
+        .how-to-buy-steps li:nth-child(3)::before { content: '3'; }
+
+        .how-to-buy-steps strong {
+            color: var(--primary-green);
+            font-weight: 700;
+        }
+
+        .how-to-buy-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .how-to-buy-image {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .kermit-img {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            transition: transform 0.5s;
+        }
+
+        .kermit-img:hover {
+            transform: scale(1.05);
+        }
+
+        .buy-platform-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        /* Tokenomics Section */
+        .tokenomics-section {
+            background-color: var(--dark-bg);
+            padding: 150px 50px;
+            position: relative;
+            border-top: 2px solid rgba(0, 204, 102, 0.2);
+        }
+
+        .tokenomics-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .tokenomics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .tokenomics-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 40px 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 204, 102, 0.2);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tokenomics-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-green);
+            box-shadow: 0 15px 30px rgba(0, 204, 102, 0.2);
+        }
+
+        .tokenomics-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-green), var(--accent-yellow));
+        }
+
+        .tokenomics-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+            color: var(--primary-green);
+        }
+
+        .tokenomics-value {
+            font-size: 36px;
+            font-weight: 900;
+            color: var(--primary-green);
+            margin-bottom: 10px;
+        }
+
+        .tokenomics-label {
+            font-size: 18px;
+            color: #aaa;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #050807;
+            padding: 80px 50px 30px;
+            border-top: 2px solid var(--primary-green);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 60px;
+        }
+
+        .footer-logo {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--primary-green);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .footer-text {
+            color: #aaa;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            background-color: var(--primary-green);
+            transform: translateY(-5px);
+        }
+
+        .footer-heading {
+            font-size: 22px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-heading::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary-green);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-green);
+            padding-left: 10px;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* Particle Background */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background-color: var(--primary-green);
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .hero-title {
+                font-size: 90px;
+            }
+            
+            .tokenomics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 968px) {
+            .about-container, .how-to-buy-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .about-content, .how-to-buy-content {
+                padding-right: 0;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+
+            .hero-title {
+                font-size: 60px;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-image-container {
+                width: 90%;
+                height: 300px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 40px;
+            }
+            
+            .btn-large {
+                padding: 15px 30px;
+                font-size: 16px;
+            }
+            
+            .hero, .about-section, .how-to-buy-section, .tokenomics-section {
+                padding: 100px 20px;
+            }
+            
+            .tokenomics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-frog"></i>
+            </div>
+            <div>$KERMIT<span>THE FROG</span></div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">HOME</a></li>
+            <li><a href="#about">ABOUT</a></li>
+            <li><a href="#tokenomics">TOKENOMICS</a></li>
+            <li><a href="#buy">BUY</a></li>
+            <li><a href="#community">COMMUNITY</a></li>
+        </ul>
+        <div class="nav-buttons">
+            <button class="btn btn-green btn-glow">BUY $KERMIT</button>
+            <button class="btn btn-white">X COMMUNITY</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="particles" id="particles"></div>
+        <div class="hero-badge">PARODY MEME WEBSITE - NOT AFFILIATED</div>
+        
+        <div class="hero-content">
+            <div class="hero-title-small">$KERMIT</div>
+            <h1 class="hero-title">KERMIT THE FROG</h1>
+            
+            <div class="hero-subtitle">
+                Kermit the frog. One of the most famous frogs to ever exist.
+            </div>
+            <div class="hero-subtitle">
+                Pepe stole my fame, but I am here to reclaim it!
+            </div>
+            
+            <div class="hero-image">
+                <div class="floating-elements" id="floatingElements"></div>
+                <div class="hero-image-container">
+                    <div class="hero-image-text">
+                        <i class="fas fa-rocket" style="font-size: 60px; margin-bottom: 20px;"></i>
+                        <div>KERMIT TO THE MOON!</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-buttons">
+                <button class="btn btn-large btn-red btn-glow">BUY $KERMIT</button>
+                <button class="btn btn-large btn-white">ABOUT THE FROG</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="particles" id="particles2"></div>
+        <div class="about-container">
+            <div class="about-content">
+                <h2 class="section-title">JUST A FAMOUS FROG</h2>
+                <p class="about-text">
+                    The degen spirit lives inside this frog. <strong>$KERMIT loves green candles</strong> and jumping on every opportunity to ride them higher.
+                </p>
+                <p class="about-text">
+                    This isn't just another meme on the timeline.<br>
+                    It's a <strong>full-on frog takeover</strong> in motion.
+                </p>
+                <div class="contract-address">
+                    <input type="text" id="contractInput" value="CkTFDNGUtw58dBDEnMD9RW3tjTVKaoVXctcXdq8Gpump" readonly>
+                    <button class="btn-copy" id="copyButton" onclick="copyContract()">
+                        <i class="far fa-copy"></i> COPY
+                    </button>
+                </div>
+            </div>
+            <div class="about-image">
+                <div class="kermit-placeholder">
+                    <div style="position: relative; z-index: 2; text-align: center;">
+                        <i class="fas fa-chart-line" style="font-size: 80px; margin-bottom: 20px; color: var(--primary-green);"></i>
+                        <div>KERMIT CHART READY TO MOON!</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tokenomics Section -->
+    <section id="tokenomics" class="tokenomics-section">
+        <div class="tokenomics-container">
+            <h2 class="section-title" style="text-align: center; display: block;">TOKENOMICS</h2>
+            <p class="about-text" style="text-align: center; max-width: 800px; margin: 0 auto 60px;">
+                Fair launch with no presale. Community-owned and driven.
+            </p>
+            
+            <div class="tokenomics-grid">
+                <div class="tokenomics-card">
+                    <div class="tokenomics-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <div class="tokenomics-value">1B</div>
+                    <div class="tokenomics-label">TOTAL SUPPLY</div>
+                </div>
+                
+                <div class="tokenomics-card">
+                    <div class="tokenomics-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="tokenomics-value">50%</div>
+                    <div class="tokenomics-label">LIQUIDITY BURNED</div>
+                </div>
+                
+                <div class="tokenomics-card">
+                    <div class="tokenomics-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <div class="tokenomics-value">0%</div>
+                    <div class="tokenomics-label">DEV TAX</div>
+                </div>
+                
+                <div class="tokenomics-card">
+                    <div class="tokenomics-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="tokenomics-value">100%</div>
+                    <div class="tokenomics-label">LP LOCKED</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Buy Section -->
+    <section id="buy" class="how-to-buy-section">
+        <div class="how-to-buy-container">
+            <div class="how-to-buy-content">
+                <h2 class="section-title">HOW TO CATCH THE FROG</h2>
+                <ol class="how-to-buy-steps">
+                    <li>Install a Solana wallet (phantom or any degen-approved one).</li>
+                    <li>Buy some SOL and send it to your wallet.</li>
+                    <li>Open your favourite DEX, paste the <strong>$KERMIT</strong> contract, and swap!</li>
+                </ol>
+                <div class="how-to-buy-buttons">
+                    <button class="btn btn-green btn-large"><i class="fas fa-chart-bar"></i> DEXSCREENER</button>
+                    <button class="btn btn-green btn-large"><i class="fas fa-dragon"></i> COINGECKO</button>
+                </div>
+                <div class="how-to-buy-buttons">
+                    <button class="btn btn-green btn-large"><i class="fas fa-chart-pie"></i> COINMARKETCAP</button>
+                </div>
+            </div>
+            <div class="how-to-buy-image">
+                <img src="https://images.unsplash.com/photo-1559253664-ca249d4608c6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Kermit the Frog" class="kermit-img">
+            </div>
+            <div class="buy-platform-buttons">
+                <button class="btn btn-white btn-large"><i class="fas fa-bolt"></i> BUY ON PHANTOM</button>
+                <button class="btn btn-white btn-large"><i class="fas fa-star"></i> BUY ON JUPITER</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="community">
+        <div class="footer-content">
+            <div class="footer-col">
+                <div class="footer-logo">
+                    <i class="fas fa-frog"></i> $KERMIT
+                </div>
+                <p class="footer-text">
+                    The original meme frog is here to reclaim the throne. 
+                    Join the revolution and be part of frog history.
+                </p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-discord"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-reddit"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h3 class="footer-heading">QUICK LINKS</h3>
+                <ul class="footer-links">
+                    <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#about"><i class="fas fa-info-circle"></i> About</a></li>
+                    <li><a href="#tokenomics"><i class="fas fa-chart-pie"></i> Tokenomics</a></li>
+                    <li><a href="#buy"><i class="fas fa-shopping-cart"></i> How to Buy</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3 class="footer-heading">RESOURCES</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-file-contract"></i> Contract</a></li>
+                    <li><a href="#"><i class="fas fa-chart-line"></i> Chart</a></li>
+                    <li><a href="#"><i class="fas fa-lock"></i> Liquidity Lock</a></li>
+                    <li><a href="#"><i class="fas fa-scroll"></i> Whitepaper</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            &copy; 2023 $KERMIT THE FROG. All rights reserved. This is a parody meme website and is not affiliated with any official entity.
+        </div>
+    </footer>
+
+    <script>
+        // Custom Cursor
+        const cursor = document.querySelector('.cursor');
+        const cursorFollower = document.querySelector('.cursor-follower');
+        
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            setTimeout(() => {
+                cursorFollower.style.left = e.clientX + 'px';
+                cursorFollower.style.top = e.clientY + 'px';
+            }, 100);
+        });
+        
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Copy contract function
+        function copyContract() {
+            const contractInput = document.getElementById('contractInput');
+            const copyButton = document.getElementById('copyButton');
+            
+            contractInput.select();
+            contractInput.setSelectionRange(0, 99999);
+            document.execCommand('copy');
+            
+            // Change button style temporarily
+            copyButton.innerHTML = '<i class="fas fa-check"></i> COPIED!';
+            copyButton.classList.add('copied');
+            
+            setTimeout(() => {
+                copyButton.innerHTML = '<i class="far fa-copy"></i> COPY';
+                copyButton.classList.remove('copied');
+            }, 2000);
+        }
+        
+        // Create particles
+        function createParticles(containerId, count) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            for (let i = 0; i < count; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random size
+                const size = Math.random() * 5 + 2;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Random position
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // Random animation
+                const duration = Math.random() * 20 + 10;
+                const delay = Math.random() * 5;
+                particle.style.animation = `floatAround ${duration}s infinite linear ${delay}s`;
+                
+                // Random color
+                const colors = ['#00CC66', '#FF4433', '#FFDD33', '#FFFFFF'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.backgroundColor = color;
+                particle.style.opacity = Math.random() * 0.5 + 0.1;
+                
+                container.appendChild(particle);
+            }
+        }
+        
+        // Create floating elements
+        function createFloatingElements(containerId, count) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            for (let i = 0; i < count; i++) {
+                const element = document.createElement('div');
+                element.classList.add('floating-element');
+                
+                // Random size
+                const size = Math.random() * 100 + 20;
+                element.style.width = `${size}px`;
+                element.style.height = `${size}px`;
+                
+                // Random position
+                element.style.left = `${Math.random() * 100}%`;
+                element.style.top = `${Math.random() * 100}%`;
+                
+                // Random animation
+                const duration = Math.random() * 30 + 20;
+                element.style.animationDuration = `${duration}s`;
+                
+                container.appendChild(element);
+            }
+        }
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles('particles', 50);
+            createParticles('particles2', 30);
+            createFloatingElements('floatingElements', 10);
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Add hover effect to buttons
+            document.querySelectorAll('.btn').forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+                
+                button.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+        
+        // Parallax effect on scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.backgroundPositionY = `${scrolled * 0.5}px`;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RockyPet Economics</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <style>
+        /* ========== MOBILE RESPONSIVE ========== */
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 24px;
+        letter-spacing: 1px;
+        padding: 0 10px;
+    }
+
+    .eco-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 0 10px;
+    }
+
+    .eco-card {
+        padding: 20px 15px;
+    }
+
+    .card-icon {
+        font-size: 36px;
+        margin-bottom: 15px;
+    }
+
+    .card-title {
+        font-size: 20px;
+        line-height: 1.3;
+    }
+
+    .card-content {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .formula {
+        padding: 15px;
+        font-size: 13px;
+        margin: 15px 0;
+        line-height: 1.6;
+    }
+
+    .distribution-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .dist-item {
+        padding: 12px;
+    }
+
+    .dist-percentage {
+        font-size: 28px;
+    }
+
+    .dist-label {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .wallet-section {
+        padding: 20px 15px;
+        margin: 30px 10px;
+    }
+
+    .wallet-title {
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+
+    .wallet-item {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px;
+        gap: 8px;
+    }
+
+    .wallet-label {
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    .wallet-address {
+        font-size: 11px;
+        padding: 10px 8px;
+        word-break: break-all;
+        width: 100%;
+    }
+
+    .highlight-box {
+        padding: 20px 15px;
+        margin: 20px 10px;
+    }
+
+    .highlight-text {
+        font-size: 16px;
+        line-height: 1.4;
+    }
+
+    .highlight-description {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .highlight-box::after {
+        font-size: 24px;
+        top: -10px;
+        right: -10px;
+    }
+
+    .footer {
+        font-size: 11px;
+        padding: 20px 10px;
+        line-height: 1.6;
+    }
+
+    /* Padding container di mobile */
+    .terminal-container {
+        padding: 15px 10px;
+    }
+
+    .economics-section {
+        margin: 20px auto;
+        padding: 15px 5px;
+    }
+}
+
+/* Extra small devices */
+@media (max-width: 480px) {
+    .section-title {
+        font-size: 20px;
+    }
+
+    .card-title {
+        font-size: 18px;
+    }
+
+    .card-content {
+        font-size: 13px;
+    }
+
+    .formula {
+        font-size: 12px;
+        padding: 12px;
+    }
+
+    .dist-percentage {
+        font-size: 24px;
+    }
+
+    .dist-label {
+        font-size: 12px;
+    }
+
+    .wallet-title {
+        font-size: 18px;
+    }
+
+    .wallet-address {
+        font-size: 10px;
+    }
+}
+
+        /* ========== RESET & BASE ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            width: 100%;
+            background: #0a0a0a;
+            font-family: 'JetBrains Mono', monospace;
+            color: #00ff87;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image:
+                radial-gradient(1px 1px at 20px 30px, rgba(255,255,255,0.3), transparent),
+                radial-gradient(1px 1px at 60px 70px, rgba(255,255,255,0.3), transparent),
+                radial-gradient(1px 1px at 50px 50px, rgba(255,255,255,0.2), transparent);
+            background-size: 150px 150px;
+            opacity: 0.4;
+            z-index: 0;
+        }
+
+        .terminal-container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        /* ========== ECONOMICS SECTION ========== */
+        .economics-section {
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .section-title {
+            color: #f0e68c;
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 40px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .eco-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .eco-card {
+            background: linear-gradient(135deg, rgba(0,255,135,0.08), rgba(10,10,10,0.9));
+            border: 2px solid #00ff87;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0, 255, 135, 0.15);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .eco-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0, 255, 135, 0.25);
+            border-color: #f0e68c;
+        }
+
+        .card-icon {
+            font-size: 42px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            color: #f0e68c;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .card-content {
+            color: #00ff87;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .formula {
+            background: rgba(0,0,0,0.7);
+            border: 1px solid #f0e68c;
+            border-radius: 8px;
+            padding: 18px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: bold;
+            color: #f0e68c;
+            box-shadow: 0 4px 12px rgba(240, 230, 140, 0.2);
+        }
+
+        .distribution-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .dist-item {
+            background: rgba(0,255,135,0.06);
+            border: 1px solid #00ff87;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .dist-item:hover {
+            background: rgba(0,255,135,0.12);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 255, 135, 0.2);
+        }
+
+        .dist-percentage {
+            font-size: 24px;
+            font-weight: bold;
+            color: #f0e68c;
+            display: block;
+        }
+
+        .dist-label {
+            font-size: 14px;
+            color: #00ff87;
+            margin-top: 8px;
+        }
+
+        /* ========== WALLET ADDRESSES ========== */
+        .wallet-section {
+            background: linear-gradient(135deg, rgba(240,230,140,0.08), rgba(10,10,10,0.9));
+            border: 2px solid #f0e68c;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .wallet-title {
+            color: #f0e68c;
+            font-size: 26px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+
+        .wallet-item {
+            background: rgba(0,0,0,0.5);
+            border: 1px solid #00ff87;
+            border-radius: 8px;
+            padding: 18px;
+            margin: 15px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .wallet-item:hover {
+            background: rgba(0,0,0,0.7);
+            border-color: #f0e68c;
+        }
+
+        .wallet-label {
+            color: #f0e68c;
+            font-weight: bold;
+        }
+
+        .wallet-address {
+            color: #00ff87;
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(0,0,0,0.8);
+            padding: 10px 15px;
+            border-radius: 6px;
+            border: 1px solid #00ff87;
+        }
+
+        .coming-soon {
+            color: #ff6b6b;
+            font-style: italic;
+        }
+
+        /* ========== HIGHLIGHT FEATURES ========== */
+        .highlight-box {
+            background: linear-gradient(45deg, rgba(0,255,135,0.15), rgba(240,230,140,0.15));
+            border: 2px solid #00ff87;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .highlight-box::after {
+            content: '💎';
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            font-size: 28px;
+        }
+
+        .highlight-text {
+            color: #f0e68c;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .highlight-description {
+            color: #00ff87;
+            font-size: 16px;
+        }
+
+        /* ========== MOBILE RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 28px;
+            }
+
+            .eco-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .distribution-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .wallet-item {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            margin-top: 60px;
+            text-align: center;
+            color: #00ff88;
+            border-top: 2px solid #00ff87;
+            padding-top: 30px;
+            font-size: 13px;
+            opacity: 0.8;
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class="terminal-container">
+        <!-- CSS Header -->
+        <header class="header">
+            <!-- ====== TOP BAR ====== -->
+            <div class="header-top">
+                <div class="header-links">
+                    <a href="https://x.com/rockypetonsol" target="_blank" class="top-link">Twitter</a>
+                    <a href="https://pump.fun/coin/DaFauULmFNSJ8qLLkt39tnLsPE21GwXBkxqjoVZjpump" target="_blank" class="top-link">PumpFun</a>
+                    <a href="https://dexscreener.com/solana/DaFauULmFNSJ8qLLkt39tnLsPE21GwXBkxqjoVZjpump" target="_blank" class="top-link">DexScreener</a>
+                </div>
+                <div class="ca-box">
+                    <span class="ca-text">[ CA :</span>
+                    <span class="ca-address">DaFauULmFNSJ8qLLkt39tnLsPE21GwXBkxqjoVZjpump</span>
+                    <button class="ca-copy" onclick="copyCA()">copy</button>
+                    <span class="ca-text">]</span>
+                </div>
+            </div>
+
+            <!-- ====== MAIN HEADER ====== -->
+            <div class="header-main">
+                <div class="banner">
+                    <img src="/banner.gif" alt="RockyPet Banner">
+                </div>
+                <div class="logo-section">
+                    <img src="/logo.gif" alt="RockyPet Logo" class="logo">
+                    <h1 class="site-title">ROCKYPET</h1>
+                </div>
+            </div>
+
+            <!-- ====== NAVIGATION ====== -->
+            <button class="menu-btn" id="menuBtn">☰ MENU</button>
+            <nav class="nav" id="nav">
+                <a href="/home" class="nav-item">[ Home ]</a>
+                <a href="/FightBoss/" class="nav-item">[ Fight Boss ]</a> 
+                <a href="/comlist/" class="nav-item">[ Command ]</a>
+                <a href="/trainer/" class="nav-item">[ Trainer ]</a>
+                <a href="/pets" class="nav-item">[ Pet List ]</a>
+            </nav>
+        </header>
+
+        <style>
+        /* ====== BASE ====== */
+              /* ====== BASE ====== */
+        .header {
+            border: 2px solid #00ff87;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(0,255,135,0.08), rgba(10,10,10,0.9));
+            padding: 20px;
+            box-shadow: 0 0 15px rgba(0,255,135,0.3);
+            text-align: center;
+            max-width: 1100px;
+            margin: 0 auto 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+            /* ====== TOP BAR ====== */
+            .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            gap: 10px;
+            }
+
+            .header-links {
+            display: flex;
+            gap: 10px;
+            }
+
+            .top-link {
+            border: 1px solid #00ff87;
+            color: #00ff87;
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: 0.3s;
+            }
+
+            .top-link:hover {
+            background: #00ff87;
+            color: #000;
+            }
+
+            /* Contract Address Box */
+            .ca-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid #f0e68c;
+            border-radius: 8px;
+            padding: 8px 12px;
+            flex-wrap: nowrap;
+            max-width: 100%;
+            overflow: hidden;
+            }
+
+            .ca-text {
+            color: #f0e68c;
+            font-weight: bold;
+            font-size: 14px;
+            white-space: nowrap;
+            }
+
+            .ca-address {
+            background: rgba(0,0,0,0.8);
+            color: #fff;
+            font-family: 'JetBrains Mono', monospace;
+            padding: 6px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            max-width: 200px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            border: 1px solid rgba(255,255,255,0.2);
+            }
+
+            .ca-copy {
+            border: 1px solid #00ff87;
+            color: #00ff87;
+            background: transparent;
+            border-radius: 5px;
+            padding: 4px 10px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            min-width: 40px;
+            position: relative;
+            }
+
+            .ca-copy:hover {
+            background: #00ff87;
+            color: #000;
+            }
+
+            .ca-copy.copied {
+            background: #00ff87;
+            color: #000;
+            transform: scale(0.95);
+            animation: copySuccess 0.6s ease;
+            }
+
+            @keyframes copySuccess {
+            0% {
+            transform: scale(0.95);
+            box-shadow: 0 0 0 0 rgba(0, 255, 135, 0.7);
+            }
+            50% {
+            transform: scale(1.05);
+            box-shadow: 0 0 0 10px rgba(0, 255, 135, 0);
+            }
+            100% {
+            transform: scale(1);
+            box-shadow: 0 0 0 0 rgba(0, 255, 135, 0);
+            }
+            }
+
+            /* Success notification */
+            .copy-notification {
+            position: fixed;
+            top: 20%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(45deg, #00ff87, #00d67a);
+            color: #000;
+            padding: 20px 30px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 16px;
+            z-index: 10000;
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.5) rotateX(-90deg);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 
+            0 10px 30px rgba(0, 255, 135, 0.5),
+            0 0 0 1px rgba(255, 255, 255, 0.1),
+            inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 135, 0.3);
+            }
+
+            .copy-notification.show {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1) rotateX(0deg);
+            }
+
+            .copy-notification::before {
+            content: '✓';
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            background: #f0e68c;
+            color: #000;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: bold;
+            animation: checkmark 0.6s ease 0.2s both;
+            }
+
+            @keyframes checkmark {
+            0% {
+            transform: scale(0) rotate(180deg);
+            opacity: 0;
+            }
+            50% {
+            transform: scale(1.2) rotate(360deg);
+            opacity: 1;
+            }
+            100% {
+            transform: scale(1) rotate(360deg);
+            opacity: 1;
+            }
+            }
+
+            /* Pulse effect on copy button */
+            @keyframes pulseGlow {
+            0% {
+            box-shadow: 0 0 5px rgba(0, 255, 135, 0.5);
+            }
+            50% {
+            box-shadow: 0 0 20px rgba(0, 255, 135, 0.8), 0 0 30px rgba(0, 255, 135, 0.6);
+            }
+            100% {
+            box-shadow: 0 0 5px rgba(0, 255, 135, 0.5);
+            }
+            }
+
+            .ca-copy.pulse {
+            animation: pulseGlow 0.6s ease;
+            }
+
+            /* ====== MAIN HEADER ====== */
+            .header-main {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            }
+
+            .banner img {
+            width: 220px;
+            border-radius: 10px;
+            border: 2px solid #00ff87;
+            box-shadow: 0 0 20px rgba(0,255,135,0.3);
+            transition: all 0.3s ease;
+            }
+
+            @media (min-width: 1024px) {
+            .banner img {
+            margin-left: -600px;
+            }
+            }
+
+            @media (max-width: 1023px) {
+            .banner img {
+            margin: 0 auto;
+            display: block;
+            }
+            }
+
+            .logo-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            }
+
+            .logo {
+            width: 120px;
+            height: auto;
+            border-radius: 50%;
+            margin-bottom: 10px;
+            }
+
+            .site-title {
+            font-size: 26px;
+            color: #f0e68c;
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: 1px;
+            }
+
+            /* ====== NAVIGATION ====== */
+            .nav {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            transition: 0.3s ease;
+            }
+
+            .nav-item {
+            border: 1px solid #00ff87;
+            color: #00ff87;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: 0.3s;
+            }
+
+            .nav-item:hover {
+            background: #00ff87;
+            color: #000;
+            }
+
+            /* ====== MENU BUTTON (MOBILE) ====== */
+            .menu-btn {
+            display: none;
+            border: 1px solid #00ff87;
+            color: #00ff87;
+            background: transparent;
+            border-radius: 6px;
+            padding: 6px 12px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-bottom: 10px;
+            }
+
+            .menu-btn:hover {
+            background: #00ff87;
+            color: #000;
+            }
+
+            /* ====== RESPONSIVE ====== */
+            @media (max-width: 768px) {
+            .header-top {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 15px;
+            }
+
+            .ca-box {
+            max-width: 90%;
+            justify-content: center;
+            }
+
+            .ca-address {
+            max-width: 150px;
+            font-size: 10px;
+            }
+
+            .menu-btn {
+            display: inline-block;
+            }
+
+            .nav {
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            }
+
+            .nav.active {
+            display: flex;
+            }
+
+            .banner img {
+            width: 180px;
+            }
+
+            .logo {
+            width: 90px;
+            }
+
+            .site-title {
+            font-size: 20px;
+            }
+
+            .copy-notification {
+            font-size: 14px;
+            padding: 15px 20px;
+            top: 15%;
+            }
+            }
+
+            @media (max-width: 480px) {
+            .ca-address {
+            max-width: 120px;
+            font-size: 9px;
+            }
+
+            .ca-text {
+            font-size: 12px;
+            }
+
+            .ca-copy {
+            font-size: 10px;
+            padding: 3px 8px;
+            }
+
+            .copy-notification {
+            font-size: 12px;
+            padding: 12px 16px;
+            top: 10%;
+            }
+            }
+        </style>
+
+        <!-- Economics Section -->
+        <section class="economics-section">
+            <h2 class="section-title">💰 RockyPet Economics</h2>
+
+            <div class="eco-grid">
+                <!-- Floor Price Card -->
+                <div class="eco-card">
+                    <div class="card-icon">🏢</div>
+                    <h3 class="card-title">RockyPet Floor Price</h3>
+                    <div class="card-content">
+                        The minimum price of every RockyPet is backed by real tokens:
+                        <div class="formula">
+                            Floor Price = 30% of Global Stamina + 10% of Creator Rewards
+                        </div>
+                        <p>These tokens are safely locked in a vault to support the price 🔒</p>
+                    </div>
+                </div>
+
+                <!-- Creator Rewards Card -->
+                <div class="eco-card">
+                    <div class="card-icon">🎨</div>
+                    <h3 class="card-title">Creator Rewards</h3>
+                    <div class="card-content">
+                        <strong>How They Help All RockyPets:</strong><br>
+                        10% of all Creator Rewards is added to the value of EVERY RockyPet
+                        <div class="highlight-box">
+                            <div class="highlight-text">→ Makes your RockyPet worth more over time! 📈</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stamina Distribution -->
+            <div class="eco-card">
+                <div class="card-icon">⚡</div>
+                <h3 class="card-title">What Happens When Global Stamina Is Used?</h3>
+                <div class="card-content">
+                    Every time stamina is spent, the 10,000 $ROCKYPET tokens are split like this:
+                    
+                    <div class="distribution-grid">
+                        <div class="dist-item">
+                            <span class="dist-percentage">50%</span>
+                            <div class="dist-label">🔥 Burned Forever<br>(Reduces supply = 📊 Good for price!)</div>
+                        </div>
+                        <div class="dist-item">
+                            <span class="dist-percentage">30%</span>
+                            <div class="dist-label">🏦 Added to RockyPet Floor Value<br>(Locked in vault)</div>
+                        </div>
+                        <div class="dist-item">
+                            <span class="dist-percentage">10%</span>
+                            <div class="dist-label">🏆 Fight Boss Prize Pool<br>(Bigger jackpot!)</div>
+                        </div>
+                        <div class="dist-item">
+                            <span class="dist-percentage">10%</span>
+                            <div class="dist-label">⚙️ Operation Fee<br>(The dev also needs coffee ☕)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wallet Addresses -->
+            <div class="wallet-section">
+                <h3 class="wallet-title">🔗 Official Wallet Addresses</h3>
+                
+                <div class="wallet-item">
+                    <div class="wallet-label">30% Global Stamina + 10% Creator Fee:</div>
+                    <div class="wallet-address">DDq6UEiPTfQxVUrDBCLd1vbapvZoVpAwNyHGESfhZFC2</div>
+                </div>
+                
+                <div class="wallet-item">
+                    <div class="wallet-label">Fight Boss Prize Pool:</div>
+                    <div class="wallet-address">8mwzQ7Ls3qTwCQNem5szqZ7Ek4D1jqt9TqmdshEhEgJ4</div>
+                </div>
+
+                <div class="highlight-box">
+                    <div class="highlight-text">Everything is transparent and on-chain! 🪨💎</div>
+                    <div class="highlight-description">Full decentralization & community ownership</div>
+                </div>
+                
+                <div class="wallet-item">
+                    <div class="wallet-label">🔥 Wallet Burned Rockypet:</div>
+                    <div class="wallet-address">HJpyFGQbfwQjuB83JXBmk69AGchLc5h7mcFXEkU2Tbzb</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            &copy; RockyPet Economics - Building the Future of Pet Gaming Economy 💎🪨
+        </footer>
+    </div>
+
+    <script>
+        function copyCA() {
+            const caText = document.querySelector('.ca-address').textContent;
+            const copyBtn = document.querySelector('.ca-copy');
+            
+            navigator.clipboard.writeText(caText).then(() => {
+                // Add copied class to button
+                copyBtn.classList.add('copied', 'pulse');
+                copyBtn.textContent = 'copied!';
+                
+                // Create notification element
+                const notification = document.createElement('div');
+                notification.className = 'copy-notification';
+                notification.innerHTML = '🎉 Contract Address Copied Successfully!<br><small>Ready to use!</small>';
+                document.body.appendChild(notification);
+                
+                // Show notification
+                setTimeout(() => {
+                    notification.classList.add('show');
+                }, 10);
+                
+                // Hide notification and reset button
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                    setTimeout(() => {
+                        if (document.body.contains(notification)) {
+                            document.body.removeChild(notification);
+                        }
+                    }, 400);
+                }, 2500);
+                
+                // Reset button
+                setTimeout(() => {
+                    copyBtn.classList.remove('copied', 'pulse');
+                    copyBtn.textContent = 'copy';
+                }, 2000);
+            }).catch(() => {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = caText;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                
+                copyBtn.classList.add('copied');
+                copyBtn.textContent = 'copied!';
+                setTimeout(() => {
+                    copyBtn.classList.remove('copied');
+                    copyBtn.textContent = 'copy';
+                }, 2000);
+            });
+        }
+
+        document.getElementById('menuBtn').addEventListener('click', () => {
+            document.getElementById('nav').classList.toggle('active');
+        });
+
+        // Add some interactive animations
+        document.querySelectorAll('.eco-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+
+</body>
